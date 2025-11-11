@@ -24,25 +24,4 @@ Para integrar la comunicación con un servicio externo de historial, haría las 
 
 5. **Configuración externa**: Guardar la URL del servicio de historial en una variable de configuración o variable de entorno, para poder cambiarla fácilmente sin modificar el código.
 
-### Ejemplo conceptual del código modificado:
-
-```python
-import requests
-
-HISTORIAL_SERVICE_URL = "http://localhost:5001/historial"
-
-def enviar_a_historial(numero, factorial, etiqueta):
-    try:
-        requests.post(HISTORIAL_SERVICE_URL, json={
-            "numero": numero,
-            "factorial": factorial,
-            "etiqueta": etiqueta
-        }, timeout=2)
-    except:
-        print("No se pudo guardar en historial")
-
-# En la ruta, después de calcular:
-enviar_a_historial(numero, factorial, etiqueta)
-```
-
 Esta arquitectura permite que ambos servicios funcionen de manera independiente (desacoplamiento), lo cual es una buena práctica en microservicios.
